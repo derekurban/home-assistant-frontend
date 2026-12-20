@@ -163,6 +163,6 @@
       "lit/directives/ref": ["./node_modules/lit/directives/ref.js"]
     }
   },
-  // Exclude e2e tests — they have their own tsconfig that adds node types.
-  "exclude": ["test/e2e", "packages/*/dist", "packages/*/stories"]
+  // The e2e suite and standalone home dashboard use separate TypeScript projects.
+  "exclude": ["test/e2e", "home-dashboard", "packages/*/dist", "packages/*/stories"]
 }

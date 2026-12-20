@@ -1,0 +1,147 @@
+.landscape {
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    var(--top),
+    var(--middle) 102px,
+    var(--edge) 193px,
+    var(--end) 440px
+  );
+  overflow: hidden;
+  pointer-events: none;
+}
+.terrain,
+.stars,
+.orb,
+.halo {
+  position: absolute;
+}
+.terrain {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 450px;
+}
+.stars {
+  inset: 0;
+  width: 100%;
+  height: 182px;
+  opacity: var(--stars);
+}
+.orb,
+.halo {
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.halo {
+  width: 86%;
+  height: 355px;
+  background: radial-gradient(ellipse closest-side, var(--glow), transparent);
+  opacity: var(--shine);
+}
+.orb {
+  width: 35px;
+  height: 35px;
+  background: #fff4d1;
+  box-shadow:
+    0 0 22px 6px #ffde9466,
+    0 0 60px 18px #ffc88633;
+  opacity: var(--sun);
+}
+.orb:before {
+  content: "";
+  position: absolute;
+  inset: -110%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    #ffedac55 27%,
+    #ffd69026 60%,
+    transparent
+  );
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orb {
+    animation: solarPulse 7.8s ease-in-out infinite;
+  }
+  .orb:before {
+    animation: warmth 7.8s ease-in-out infinite;
+  }
+  .glint {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: twinkle var(--period) ease-in-out var(--delay) infinite;
+  }
+  .glint path {
+    animation: spark var(--period) ease-in-out var(--delay) infinite;
+  }
+  .no-stars .glint,
+  .no-stars .glint path,
+  .no-sun .orb,
+  .no-sun .orb:before {
+    animation-play-state: paused;
+  }
+}
+@keyframes solarPulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.985);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.022);
+  }
+}
+@keyframes warmth {
+  0%,
+  100% {
+    opacity: 0.38;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.94;
+    transform: scale(1.15);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.94);
+  }
+  36% {
+    opacity: 0.5;
+  }
+  56% {
+    opacity: 1;
+    transform: scale(1.17);
+  }
+  75% {
+    opacity: 0.74;
+  }
+}
+@keyframes spark {
+  0%,
+  38%,
+  76%,
+  100% {
+    opacity: 0;
+  }
+  56% {
+    opacity: 0.64;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orb,
+  .halo {
+    transition:
+      top 12s linear,
+      left 12s linear,
+      opacity 5s;
+  }
+  .terrain path {
+    transition: fill 15s linear;
+  }
+}

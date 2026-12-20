@@ -1,0 +1,17 @@
+{
+  "name": "home-dashboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json && node build.mjs",
+    "test": "node --test model.test.mjs"
+  },
+  "dependencies": {
+    "lit": "3.3.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.3",
+    "prettier": "3.7.4",
+    "typescript": "5.9.3"
+  }
+}
